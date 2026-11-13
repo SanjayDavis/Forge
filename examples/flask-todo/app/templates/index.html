@@ -4,6 +4,7 @@
 <h1>Task Manager</h1>
 
 <form method="post" action="{{ url_for('tasks.add') }}" class="add-form">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
   <input type="text" name="title" placeholder="New task..." required autofocus>
   <button type="submit">Add</button>
 </form>
@@ -17,10 +18,12 @@
     <span class="actions">
       {% if not task['done'] %}
       <form method="post" action="{{ url_for('tasks.done', task_id=task['id']) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
         <button type="submit">Complete</button>
       </form>
       {% endif %}
       <form method="post" action="{{ url_for('tasks.remove', task_id=task['id']) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
         <button type="submit" class="danger">Delete</button>
       </form>
     </span>

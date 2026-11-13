@@ -5,10 +5,12 @@ on:
     tags: ["v*"]
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   release:
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -24,7 +26,7 @@ jobs:
           python -m pip install -e packages/forge-planner
           python -m pip install -e packages/forge-mcp
           python -m pip install -e packages/forge-proof
-          python -m pip install matplotlib networkx
+          python -m pip install matplotlib "networkx>=3.2"
 
       - name: Test suite (warnings are errors)
         run: python -W error -m unittest discover -s tests
@@ -34,7 +36,7 @@ jobs:
 
       - name: Build sdist + wheel
         run: |
-          python -m pip install --upgrade pip build
+          python -m pip install "pip>=24" "build>=1.0"
           python -m build
           python -m build packages/forge-planner
           python -m build packages/forge-mcp
@@ -69,7 +71,7 @@ jobs:
 
       - name: Build sdist + wheel
         run: |
-          python -m pip install --upgrade pip build
+          python -m pip install "pip>=24" "build>=1.0"
           python -m build
           python -m build packages/forge-planner
           python -m build packages/forge-mcp

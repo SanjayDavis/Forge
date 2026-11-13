@@ -181,6 +181,27 @@ setInterval(load, 3000);
 """
 
 
+_ALLOWED_HOSTS = {"127.0.0.1", "localhost", "::1", "[::1]"}
+
+
+def _host_allowed(host_header: str | None) -> bool:
+    """Reject DNS-rebinding style Host values.
+
+    Missing Host (HTTP/1.0 style) is allowed for compatibility; when
+    present, the host part must be a loopback name/IP or the literal
+    bound address. Port suffix is stripped.
+    """
+    if not host_header:
+        return True
+    host = host_header.strip()
+    if host.startswith("["):
+        end = host.find("]")
+        host = host[: end + 1] if end != -1 else host
+    else:
+        host = host.split(":", 1)[0]
+    return host.lower() in _ALLOWED_HOSTS or host in {"0.0.0.0", "::"}
+
+
 class _Handler(http.server.BaseHTTPRequestHandler):
     def __init__(self, *a, kernel=None, html=_HTML, **kw):
         self._kernel = kernel
@@ -188,6 +209,10 @@ class _Handler(http.server.BaseHTTPRequestHandler):
         super().__init__(*a, **kw)
 
     def do_GET(self):
+        if not _host_allowed(self.headers.get("Host")):
+            self.send_response(403)
+            self.end_headers()
+            return
         if self.path == "/" or self.path.startswith("/index"):
             data = self._html.encode("utf-8")
             self.send_response(200)
@@ -213,6 +238,9 @@ class _Handler(http.server.BaseHTTPRequestHandler):
 
 def serve(kernel, host: str = "127.0.0.1", port: int = 8000,
           open_browser: bool = True) -> int:
+    if host not in _ALLOWED_HOSTS and host not in {"localhost"}:
+        print(f"warning: binding to non-loopback host {host!r}; the web UI "
+              "has no authentication — expose it only on trusted networks.")
     handler = lambda *a, **kw: _Handler(*a, kernel=kernel, **kw)
     class _Server(socketserver.TCPServer):
         allow_reuse_address = True

@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=68,<81"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -48,13 +48,7 @@ Documentation = "https://github.com/SanjayDavis/Forge/tree/master/docs"
 [project.scripts]
 forge = "forge.cli:main"
 
-[project.entry-points."forge.commands"]
-plan-bharatcode = "forge.bharatcode.cli:register"
-
 [tool.setuptools]
 # The kernel package plus its in-tree optional subpackages. Plugins that
 # live under plugins/ remain separate products.
-packages = ["forge", "forge.bharatcode"]
-
-[project.optional-dependencies]
-bharatcode = ["certifi"]
+packages = ["forge"]
