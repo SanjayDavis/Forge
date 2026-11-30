@@ -20,6 +20,7 @@ evidence      attach hard/soft evidence (--kind, --source, --detail)
 note          append a note
 delete        remove a task (no dependents, no children)
 show          context package (--json for machine format)
+context       Context Contract package for TASK (YAML)
 inspect       full dossier: status, completion, children, evidence, history
 query         expression filter / function call (--json)
 export        event log as portable JSON (FILE or stdout)
@@ -34,6 +35,10 @@ log           view events (--tail N)
 undo [N]      truncate the last N events
 replay        reconstruct the graph from the log
 demo          seed the Snake Game example (empty project only)
+serve         stdlib web task board (--host, --port, --no-open)
+plan GOAL     reference planner proposes; --commit commits atomically
+               (provided by forge-planner)
+propose FILE  validate + commit a SPEC §9 proposal file atomically
 ```
 
 ## Query language

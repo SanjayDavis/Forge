@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "forge-mcp-base"
-version = "0.1.0b1"
+version = "0.1.0b2"
 description = "Forge MCP server: JSON-RPC 2.0 over stdio, six tools, one SDK call each. A transport, nothing more."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -12,7 +12,7 @@ license = "MIT"
 authors = [{ name = "Sanjay Davis", email = "psanjuknl@gmail.com" }]
 keywords = ["forge", "mcp", "sdk", "autonomous-software", "json-rpc"]
 classifiers = [
-    "Development Status :: 3 - Alpha",
+    "Development Status :: 4 - Beta",
     "Intended Audience :: Developers",
     "Programming Language :: Python :: 3",
     "Operating System :: OS Independent",
@@ -20,7 +20,7 @@ classifiers = [
 # Depends on the forge-foundation distribution (PyPI name; the import name
 # is "forge"). NEVER depend on plain "forge" — that name is owned by an
 # unrelated Django project on PyPI.
-dependencies = ["forge-foundation>=0.1.0b1"]
+dependencies = ["forge-foundation>=0.1.0b2"]
 
 [project.scripts]
 # The MCP server is a standalone process, not a `forge` subcommand — it

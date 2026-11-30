@@ -74,7 +74,7 @@ deterministic operating system that AI agents can safely use."
   claiming to be Forge v1.0 must pass them.
 - **An SDK.** `forge.ForgeClient` is the one public surface: `next()`,
   `context()`, `propose()`, `start()`, `attach_evidence()`, `verify()`.
-  No graph logic, no replay, no scheduler — the client calls five
+  No graph logic, no replay, no scheduler - the client calls six
   methods, the kernel does the rest.
 - **A context contract.** `forge context <task>` hands an agent a
   ~500-token package — Task, Acceptance, Dependencies, Knowledge,

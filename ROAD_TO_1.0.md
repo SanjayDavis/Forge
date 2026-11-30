@@ -14,6 +14,7 @@
 | `0.1.0a3` | Generalization    | Does it work beyond Python?       | C++ + Rust proofs conforming |
 | `0.1.0a4` | Generalization    | Does execution scale?             | Multi-agent / 100+ task proof conforming |
 | `0.1.0b1` | External validation | Does it work for other people?  | 5 independent users AND 3 completed projects |
+| `0.1.0b2` | Docs/packaging respin | Are the shipped docs and metadata sound? | b1 gate still open; only docs/packaging fixes |
 | `0.1.0rc1`| API freeze         | Can we promise stability?        | Public surface frozen + ≥1 external PR |
 | `1.0.0`   | Stable             | Has reality agreed with the design? | 90 days, no API change, all gates green |
 
@@ -43,7 +44,7 @@ from Forge's planner/executor, not a fork + clone.
 ## Stability — the 1.0 referee
 
 - [ ] No public-SDK/API change for 90 days (surface-guard CI is the referee)
-- [x] Compliance suite green (`python -W error -m unittest tests.compliance.test_compliance`, 15 tests)
+- [x] Compliance suite green (`python -W error -m unittest tests.compliance.test_compliance`, 18 tests)
 - [x] Proof suite green (`forge proof check` passes on every conforming entry in the corpus — all five, verified 2026-08-12)
 
 ## Release

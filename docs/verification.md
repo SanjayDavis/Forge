@@ -9,8 +9,10 @@ checks, run on every milestone.
 python -m unittest discover -s tests
 ```
 
-Zero dependencies, Python 3.10+. Full suite: 268 tests (250 in
-`tests/`, 18 compliance).
+Zero runtime dependencies, Python 3.10+. Full suite: 271 tests (253 in
+`tests/`, 18 compliance). The proof-rendering tests need two optional
+dev packages; install them with `pip install matplotlib "networkx>=3.2"`
+before running the full suite. The kernel itself stays stdlib-only.
 Breakdown:
 
 | Suite | Count | Proves |
@@ -33,6 +35,7 @@ Breakdown:
 | `tests/test_scheduler.py` | 6 | ready ordering, dependency gating |
 | `tests/test_context.py` | 4 | context contract package |
 | `tests/test_webui.py` | 1 | web UI server: index + /api/data |
+| `tests/test_version_consistency.py` | 3 | release guard: all four distributions bump together |
 | `tests/compliance/test_compliance.py` | 18 | SPEC invariants I1–I7 one-to-one + ROAD_TO_1.0 guards |
 
 ## Specification Compliance Suite

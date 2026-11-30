@@ -3,7 +3,7 @@
 [![CI](https://github.com/SanjayDavis/Forge/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/SanjayDavis/Forge/actions/workflows/ci.yml)
 [![PyPI](https://img.shields.io/pypi/v/forge-foundation.svg)](https://pypi.org/project/forge-foundation/)
 [![Python](https://img.shields.io/pypi/pyversions/forge-foundation.svg)](https://pypi.org/project/forge-foundation/)
-[![Tests](https://img.shields.io/badge/tests-268_compliance--18_included-blue.svg)](docs/verification.md)
+[![Tests](https://img.shields.io/badge/tests-271_compliance--18_included-blue.svg)](docs/verification.md)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
 **Project state is deterministic. Intelligence is replaceable.**
@@ -117,13 +117,14 @@ forge -d my-project propose examples/proposal.example.json
 
 Above the line: intelligence. Below it: deterministic computing.
 
-The SDK in five calls — the whole executor flow:
+The SDK in six calls — the whole executor flow:
 
 ```python
 from forge import ForgeClient
 
 forge = ForgeClient("path/to/project")
 task = forge.next()                        # next ready task
+forge.start(task["id"])                    # claim it: todo -> in_progress
 ctx  = forge.context(task["id"])           # the ~500-token contract
 result = llm(ctx)                          # code, tests
 forge.attach_evidence(task["id"], "hard", "unittest", detail)
@@ -200,7 +201,7 @@ Full command reference: [docs/CLI.md](docs/CLI.md).
 
 ## Status
 
-The kernel is frozen at v1. This release is `0.1.0b1`.
+The kernel is frozen at v1. This release is `0.1.0b2`.
 
 Done:
 
@@ -277,4 +278,9 @@ orchestrate, Claude Code to write, Forge to hold the truth.
 python -m unittest discover -s tests
 ```
 
-Zero dependencies, Python 3.10+.
+Zero runtime dependencies, Python 3.10+. The full test suite needs two
+optional dev packages for the proof-rendering tests:
+
+```
+pip install matplotlib "networkx>=3.2"
+```

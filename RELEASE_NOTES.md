@@ -20,25 +20,20 @@ GitHub Release body.
    with the trusted-publisher binding for all four projects.
 
 <!---release-notes--->
-0.1.0b1 — the external-validation release.
+0.1.0b2 - docs/packaging respin of the first beta.
 
-The first beta: the question is no longer "can we reliably release
-this?" but "does Forge work for people outside the project?" The kernel
-is untouched (SPEC v1, zero API changes). `docs/B1_READINESS.md` is the
-objective b1 gate.
+The kernel and public SDK are unchanged (SPEC v1, no API changes). This
+release fixes defects a client would hit when following the shipped docs:
 
-- `docs/B1_READINESS.md`: ship prereqs (release automation, the four
-  PyPI Trusted-Publisher bindings, Windows packaging evidence, docs
-  sufficiency, pre-tag checklist) plus the validation evidence boxes —
-  5 independent users and 3 completed projects — that earn this release.
-- SDK surface guard committed (`tests/test_surface.py`): pins the public
-  `forge` namespace and every `ForgeClient` method signature; the rc1
-  freeze referee named by ROAD_TO_1.0.md.
-- Release workflow publish step fixed: a6's PyPI publish died on a
-  multi-line packages-dir reaching the action as one literal path;
-  artifacts now stage into one flat directory before upload.
-- Packaging verified beyond CI on Windows: all four distributions built,
-  installed into clean venvs, CLI/SDK/MCP-wire smoke green from the
-  installed packages.
-- Docs audited against the pinned surface: API.md, README, CONTRIBUTING
-  match exactly; no undocumented public API.
+- The SDK executor snippet in README and docs/API.md was missing
+  `forge.start()`, so `verify()` failed on a `todo` task. It now shows the
+  working six-call flow.
+- PyPI metadata now declares Beta; compliance-test counts match the suite.
+- Added SECURITY.md for private vulnerability reports.
+- forge-proof now includes its MIT LICENSE in the distribution.
+- The release workflow now stages only versions that are not yet on PyPI,
+  so all four distributions can be published together safely.
+
+Note: automated PyPI publishing still requires the four Trusted Publishing
+bindings (see docs/B1_READINESS.md). Until they exist on PyPI, tags produce
+a GitHub Release but the pypi job fails with invalid-publisher.

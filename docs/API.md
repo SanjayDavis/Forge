@@ -130,9 +130,10 @@ reason to import kernel internals.
 | `progress()` | `{total, done, in_progress, needs_revision, todo, percent}` |
 | `replay()` | refold from disk |
 
-The executor flow is five calls:
+The executor flow is six calls:
 
     task = forge.next()
+    forge.start(task["id"])              # claim it: todo -> in_progress
     ctx  = forge.context(task["id"])     # the ~500-token contract
     result = llm(ctx)                    # code, tests
     forge.attach_evidence(task["id"], "hard", "unittest", detail)

@@ -5,9 +5,31 @@ All notable changes to the Forge kernel and its SDK. The kernel contract
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Versioning follows [PEP 440](https://peps.python.org/pep-0440/);
-beta `0.1.0b1` is the current release.
+beta `0.1.0b2` is the current release.
 
 ## [Unreleased]
+
+No unreleased changes yet.
+
+## [0.1.0b2] - 2026-12-01
+
+Docs/packaging respin of the beta. The kernel and public SDK are unchanged
+(SPEC v1); this release fixes client-facing documentation and packaging
+defects found during the beta audit. The `0.1.0b1` external-validation gate
+(5 independent users, 3 completed projects) is still open.
+
+### Fixed
+
+- The documented SDK executor flow omitted `forge.start()`, so the last call
+  failed with `GraphError`. Both README and `docs/API.md` now show the
+  working six-call flow.
+- PyPI metadata classifier now says Beta instead of Alpha; compliance-test
+  counts in `ROAD_TO_1.0.md` now match the suite (18).
+- Added `SECURITY.md` with private vulnerability-reporting guidance.
+- `forge-proof` now ships its MIT LICENSE in the distribution.
+- The release workflow stages only distributions whose version is new on
+  PyPI instead of gating all four on `forge-foundation` alone.
+
 
 Adoption work. The kernel is untouched — SPEC v1, no API changes, and
 the surface guard stays green. This release makes Forge *usable and
